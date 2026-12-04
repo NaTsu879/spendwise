@@ -88,6 +88,9 @@ DATABASES = {
     "default": dj_database_url.config(
         default="postgresql://spendwise:spendwise@localhost:5432/spendwise",
         conn_max_age=600,
+        # Reused connections can go stale: Neon's free tier suspends the database after a few idle
+        # minutes and drops them. Check each one before a request uses it and reconnect if it's dead.
+        conn_health_checks=True,
     )
 }
 
