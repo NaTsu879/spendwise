@@ -1,0 +1,129 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Ledger theme: modelled on printed bank statements and account books.
+ * Off-white paper, near-black ink, one ink-blue accent, and the traditional
+ * green/red of credit and debit columns. Corners stay almost square.
+ */
+:root {
+  --radius: 0.125rem;
+  --background: #f5f2e9;
+  --foreground: #1c1e22;
+  --card: #fbf9f3;
+  --card-foreground: #1c1e22;
+  --popover: #fbf9f3;
+  --popover-foreground: #1c1e22;
+  --primary: #23407a;
+  --primary-foreground: #f8f6ef;
+  --secondary: #ebe6d8;
+  --secondary-foreground: #1c1e22;
+  --muted: #ebe7db;
+  --muted-foreground: #6a6557;
+  --accent: #ece7d8;
+  --accent-foreground: #1c1e22;
+  --destructive: #a1322a;
+  --border: #d8d1bf;
+  --input: #cdc5b1;
+  --ring: #23407a;
+  --income: #2e6a45;
+  --expense: #a1322a;
+  --warning: #a8701c;
+  --rule: #1c1e22;
+}
+
+.dark {
+  --background: #16181c;
+  --foreground: #e7e3d7;
+  --card: #1c1f24;
+  --card-foreground: #e7e3d7;
+  --popover: #1f2228;
+  --popover-foreground: #e7e3d7;
+  --primary: #9db3e3;
+  --primary-foreground: #14161a;
+  --secondary: #262a31;
+  --secondary-foreground: #e7e3d7;
+  --muted: #23272d;
+  --muted-foreground: #9b968a;
+  --accent: #262a31;
+  --accent-foreground: #e7e3d7;
+  --destructive: #e08b80;
+  --border: #33373f;
+  --input: #3b4048;
+  --ring: #9db3e3;
+  --income: #86bd98;
+  --expense: #e08b80;
+  --warning: #d9a75a;
+  --rule: #e7e3d7;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-income: var(--income);
+  --color-expense: var(--expense);
+  --color-warning: var(--warning);
+  --color-rule: var(--rule);
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) * 2);
+  --radius-xl: calc(var(--radius) * 3);
+  /* IBM Plex and Newsreader have no taka sign (৳), so Noto Sans Bengali fills in for that one glyph. */
+  --font-sans: var(--font-plex), var(--font-bengali), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), var(--font-bengali), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-plex-mono), var(--font-bengali), ui-monospace, monospace;
+}
+
+/* Small upper-case column labels, like the headings on a printed statement. */
+@utility eyebrow {
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+/* Right-aligned money figures. */
+@utility figure {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "ss01";
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 22%, transparent);
+  }
+  /* Stop number inputs from changing value on scroll. */
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
