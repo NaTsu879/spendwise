@@ -2,7 +2,7 @@
 
 **A full stack expense tracker with a Next.js (React + TypeScript) frontend and a Django REST Framework + PostgreSQL backend.** Record income and expenses, set monthly budgets per category, and see where your money goes with charts.
 
-> **Live demo:** `https://spendwise-demo.vercel.app` *(replace with your URL)*
+> **Live demo:** https://spendwise-blond-eight.vercel.app
 > **Demo login:** `demo@spendwise.dev` / `Demo@1234`
 >
 > The frontend loads instantly. The API is on a free tier and may take up to a minute to wake up after 15 minutes of inactivity; the app shows a "Waking up the server…" message while it does.
